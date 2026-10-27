@@ -25,6 +25,7 @@ import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminAnnouncementsRouteImport } from './routes/_authenticated/admin.announcements'
 import { Route as AuthenticatedAdminCatalogRouteImport } from './routes/_authenticated/admin.catalog'
 import { Route as AuthenticatedAdminLogsRouteImport } from './routes/_authenticated/admin.logs'
+import { Route as AuthenticatedAdminRoutineRouteImport } from './routes/_authenticated/admin.routine'
 import { Route as AuthenticatedAdminStructureRouteImport } from './routes/_authenticated/admin.structure'
 
 const IndexRoute = IndexRouteImport.update({
@@ -109,6 +110,12 @@ const AuthenticatedAdminLogsRoute = AuthenticatedAdminLogsRouteImport.update({
   path: '/logs',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminRoutineRoute =
+  AuthenticatedAdminRoutineRouteImport.update({
+    id: '/routine',
+    path: '/routine',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminStructureRoute =
   AuthenticatedAdminStructureRouteImport.update({
     id: '/structure',
@@ -131,6 +138,7 @@ export interface FileRoutesByFullPath {
   '/admin/announcements': typeof AuthenticatedAdminAnnouncementsRoute
   '/admin/catalog': typeof AuthenticatedAdminCatalogRoute
   '/admin/logs': typeof AuthenticatedAdminLogsRoute
+  '/admin/routine': typeof AuthenticatedAdminRoutineRoute
   '/admin/structure': typeof AuthenticatedAdminStructureRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
 }
@@ -148,6 +156,7 @@ export interface FileRoutesByTo {
   '/admin/announcements': typeof AuthenticatedAdminAnnouncementsRoute
   '/admin/catalog': typeof AuthenticatedAdminCatalogRoute
   '/admin/logs': typeof AuthenticatedAdminLogsRoute
+  '/admin/routine': typeof AuthenticatedAdminRoutineRoute
   '/admin/structure': typeof AuthenticatedAdminStructureRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
 }
@@ -168,6 +177,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/announcements': typeof AuthenticatedAdminAnnouncementsRoute
   '/_authenticated/admin/catalog': typeof AuthenticatedAdminCatalogRoute
   '/_authenticated/admin/logs': typeof AuthenticatedAdminLogsRoute
+  '/_authenticated/admin/routine': typeof AuthenticatedAdminRoutineRoute
   '/_authenticated/admin/structure': typeof AuthenticatedAdminStructureRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
@@ -188,6 +198,7 @@ export interface FileRouteTypes {
     | '/admin/announcements'
     | '/admin/catalog'
     | '/admin/logs'
+    | '/admin/routine'
     | '/admin/structure'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
@@ -205,6 +216,7 @@ export interface FileRouteTypes {
     | '/admin/announcements'
     | '/admin/catalog'
     | '/admin/logs'
+    | '/admin/routine'
     | '/admin/structure'
     | '/admin'
   id:
@@ -224,6 +236,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/announcements'
     | '/_authenticated/admin/catalog'
     | '/_authenticated/admin/logs'
+    | '/_authenticated/admin/routine'
     | '/_authenticated/admin/structure'
     | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
@@ -350,6 +363,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminLogsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/routine': {
+      id: '/_authenticated/admin/routine'
+      path: '/routine'
+      fullPath: '/admin/routine'
+      preLoaderRoute: typeof AuthenticatedAdminRoutineRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/structure': {
       id: '/_authenticated/admin/structure'
       path: '/structure'
@@ -364,6 +384,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminAnnouncementsRoute: typeof AuthenticatedAdminAnnouncementsRoute
   AuthenticatedAdminCatalogRoute: typeof AuthenticatedAdminCatalogRoute
   AuthenticatedAdminLogsRoute: typeof AuthenticatedAdminLogsRoute
+  AuthenticatedAdminRoutineRoute: typeof AuthenticatedAdminRoutineRoute
   AuthenticatedAdminStructureRoute: typeof AuthenticatedAdminStructureRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
@@ -372,6 +393,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminAnnouncementsRoute: AuthenticatedAdminAnnouncementsRoute,
   AuthenticatedAdminCatalogRoute: AuthenticatedAdminCatalogRoute,
   AuthenticatedAdminLogsRoute: AuthenticatedAdminLogsRoute,
+  AuthenticatedAdminRoutineRoute: AuthenticatedAdminRoutineRoute,
   AuthenticatedAdminStructureRoute: AuthenticatedAdminStructureRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }
