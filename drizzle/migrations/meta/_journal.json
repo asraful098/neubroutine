@@ -22,6 +22,13 @@
       "when": 1793179829260,
       "tag": "0002_restrict_catalog_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793179973926,
+      "tag": "0003_course_program_semester",
+      "breakpoints": true
     }
   ]
 }
