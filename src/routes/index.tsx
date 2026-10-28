@@ -44,7 +44,7 @@ function Landing() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-12 lg:grid-cols-2 lg:pt-20">
           <div>
             <p className="mb-4 inline-flex rounded-full border border-sidebar-border px-3 py-1 text-xs font-medium text-cyan">
-              Northern University of Business and Technology, Sylhet
+              North East University Bangladesh
             </p>
             <h1 className="text-4xl font-semibold leading-[1.05] sm:text-6xl">
               Your Classes.<br />Your Time.<br /><span className="text-cyan">Your Campus.</span>
@@ -94,7 +94,16 @@ function Landing() {
       </section>
 
       <footer className="border-t py-8 text-center text-sm text-muted-foreground">
-        NEUB Smart Routine · Built for NEUB students
+        <p>NEUB Smart Routine · Built for NEUB students, and built by students.</p>
+        <p className="mt-1">
+          For any contact:{" "}
+          <a
+            href="mailto:sheikhasraful700@gmail.com"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            sheikhasraful700@gmail.com
+          </a>
+        </p>
       </footer>
     </div>
   );
