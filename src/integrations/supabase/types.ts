@@ -215,28 +215,37 @@ export type Database = {
       courses: {
         Row: {
           code: string
+          course_type: string
           created_at: string
           credits: number | null
           department_id: string
           id: string
+          program_id: string | null
+          semester_id: string | null
           title: string
           updated_at: string
         }
         Insert: {
           code: string
+          course_type?: string
           created_at?: string
           credits?: number | null
           department_id: string
           id?: string
+          program_id?: string | null
+          semester_id?: string | null
           title: string
           updated_at?: string
         }
         Update: {
           code?: string
+          course_type?: string
           created_at?: string
           credits?: number | null
           department_id?: string
           id?: string
+          program_id?: string | null
+          semester_id?: string | null
           title?: string
           updated_at?: string
         }
@@ -246,6 +255,20 @@ export type Database = {
             columns: ["department_id"]
             isOneToOne: false
             referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "courses_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "programs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "courses_semester_id_fkey"
+            columns: ["semester_id"]
+            isOneToOne: false
+            referencedRelation: "semesters"
             referencedColumns: ["id"]
           },
         ]
