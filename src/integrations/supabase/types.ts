@@ -576,21 +576,27 @@ export type Database = {
           created_at: string
           department_id: string | null
           id: string
+          program_id: string | null
           role: Database["public"]["Enums"]["app_role"]
+          semester_id: string | null
           user_id: string
         }
         Insert: {
           created_at?: string
           department_id?: string | null
           id?: string
+          program_id?: string | null
           role: Database["public"]["Enums"]["app_role"]
+          semester_id?: string | null
           user_id: string
         }
         Update: {
           created_at?: string
           department_id?: string | null
           id?: string
+          program_id?: string | null
           role?: Database["public"]["Enums"]["app_role"]
+          semester_id?: string | null
           user_id?: string
         }
         Relationships: [
@@ -599,6 +605,20 @@ export type Database = {
             columns: ["department_id"]
             isOneToOne: false
             referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_roles_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "programs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_roles_semester_id_fkey"
+            columns: ["semester_id"]
+            isOneToOne: false
+            referencedRelation: "semesters"
             referencedColumns: ["id"]
           },
         ]
@@ -613,6 +633,10 @@ export type Database = {
         Args: { _dept: string; _user_id: string }
         Returns: boolean
       }
+      can_manage_semester: {
+        Args: { _semester: string; _user_id: string }
+        Returns: boolean
+      }
       claim_first_admin: { Args: never; Returns: boolean }
       dept_of_program: { Args: { _id: string }; Returns: string }
       dept_of_section: { Args: { _id: string }; Returns: string }
@@ -625,11 +649,25 @@ export type Database = {
         }
         Returns: undefined
       }
+      grant_admin_scoped: {
+        Args: {
+          _department: string
+          _email: string
+          _program: string
+          _role: Database["public"]["Enums"]["app_role"]
+          _semester: string
+        }
+        Returns: undefined
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      is_admin_in_department: {
+        Args: { _dept: string; _user_id: string }
         Returns: boolean
       }
       is_any_admin: { Args: { _user_id: string }; Returns: boolean }
@@ -640,8 +678,10 @@ export type Database = {
           department_id: string
           email: string
           full_name: string
+          program_id: string
           role: Database["public"]["Enums"]["app_role"]
           role_id: string
+          semester_id: string
           user_id: string
         }[]
       }
@@ -651,6 +691,7 @@ export type Database = {
       }
       restore_routine_version: { Args: { _version: string }; Returns: string }
       revoke_admin_role: { Args: { _role_id: string }; Returns: undefined }
+      semester_of_section: { Args: { _id: string }; Returns: string }
     }
     Enums: {
       app_role: "super_admin" | "dept_admin"
