@@ -29,6 +29,13 @@
       "when": 1793179973926,
       "tag": "0003_course_program_semester",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793432145029,
+      "tag": "0004_admin_program_semester_scope",
+      "breakpoints": true
     }
   ]
 }
