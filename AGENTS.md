@@ -14,3 +14,4 @@
 - Admin permissions live in `user_roles` (super_admin, dept_admin scoped by department) and are enforced by RLS via `can_manage_department`; UI gating is cosmetic only.
 - Academic hierarchy is data-driven: departments → programs → semesters → sections. Never hardcode department lists.
 - Courses belong to a department and optionally a program+semester; the DB trigger validate_course_scope enforces the chain and uniqueness is per department/program/semester/code, so keep course writes going through that table rather than a new one.
+- Admin roles may be scoped to program+semester (user_roles.program_id/semester_id); semester-scoped admins pass can_manage_semester but not can_manage_department, and a trigger caps 2 scoped admins per combination. Grant via grant_admin_scoped RPC.
