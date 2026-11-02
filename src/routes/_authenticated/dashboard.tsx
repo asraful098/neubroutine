@@ -4,6 +4,7 @@ import { useMe, useStructure, usePublishedRoutine, useSettings, useMyAnnouncemen
 import { DAY_NAMES, classStatus, formatDuration, nowInZone, toMinutes } from "@/lib/time";
 import { useNow } from "@/hooks/use-online";
 import { ClassCard } from "@/components/ClassCard";
+import { ExtraSemesters } from "@/components/ExtraSemesters";
 import { EmptyState } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
@@ -83,6 +84,13 @@ function Dashboard() {
           </div>
         )}
       </section>
+
+      <ExtraSemesters
+        structure={s}
+        programId={me?.profile?.program_id}
+        mainSemesterId={me?.profile?.semester_id}
+        mainSectionId={sectionId}
+      />
 
       <section>
         <div className="mb-4 flex items-center justify-between">
