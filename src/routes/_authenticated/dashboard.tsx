@@ -4,6 +4,7 @@ import { useMe, useStructure, usePublishedRoutine, useSettings, useMyAnnouncemen
 import { DAY_NAMES, classStatus, formatDuration, nowInZone, toMinutes } from "@/lib/time";
 import { useNow } from "@/hooks/use-online";
 import { ClassCard } from "@/components/ClassCard";
+import { ExtraSemesters } from "@/components/ExtraSemesters";
 import { EmptyState } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";

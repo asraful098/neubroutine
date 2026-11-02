@@ -14,8 +14,8 @@ const statusLabel: Record<ClassStatus, string> = {
 };
 
 export function ClassCard({
-  item, status, format, highlight, note,
-}: { item: SnapshotItem; status?: ClassStatus; format: "12h" | "24h"; highlight?: boolean; note?: string }) {
+  item, status, format, highlight, note, semesterTag, extraLabel,
+}: { item: SnapshotItem; status?: ClassStatus; format: "12h" | "24h"; highlight?: boolean; note?: string; semesterTag?: string; extraLabel?: string }) {
   return (
     <article
       className={`relative overflow-hidden rounded-xl border bg-card p-4 shadow-card transition ${
@@ -27,6 +27,12 @@ export function ClassCard({
         <div className="min-w-0">
           <p className="font-display text-xs font-semibold uppercase tracking-wider text-primary">{item.course_code}</p>
           <h3 className={`mt-0.5 text-base font-semibold leading-snug ${status === "cancelled" ? "line-through" : ""}`}>{item.course_title}</h3>
+          {(semesterTag || extraLabel) && (
+            <p className="mt-1 flex flex-wrap gap-1.5">
+              {semesterTag && <Badge variant="secondary" className="text-[10px]">{semesterTag}</Badge>}
+              {extraLabel && <Badge variant="outline" className="text-[10px]">{extraLabel}</Badge>}
+            </p>
+          )}
         </div>
         {status && <Badge className={`${statusStyle[status]} shrink-0 border-0`}>{statusLabel[status]}</Badge>}
       </div>
