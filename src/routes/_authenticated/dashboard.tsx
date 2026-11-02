@@ -85,6 +85,13 @@ function Dashboard() {
         )}
       </section>
 
+      <ExtraSemesters
+        structure={s}
+        programId={me?.profile?.program_id}
+        mainSemesterId={me?.profile?.semester_id}
+        mainSectionId={sectionId}
+      />
+
       <section>
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-xl font-semibold">Announcements</h2>
