@@ -3,5 +3,6 @@
 - [x] Admin: departments/programs/semesters/sections, courses/teachers, routine editor (draft/publish, conflicts, CSV, history/restore), announcements, roles, activity log
 - [x] Favicon, app icons, install manifest + guide
 - [x] Multiple semester / retake support: extra semester selections per student, combined timetable with conflict warnings
+- [ ] Class Updates system: admin create/edit/schedule updates (test, cancel, time/room change, extra class, assignment, exam, notice), student dashboard integration, unread badge, upcoming-7-days strip, in-app notifications
 - [ ] Email notifications on publish — blocked: needs a verified sender email domain
 - [ ] Offline service worker — deferred (breaks editor preview); online/offline banner in place

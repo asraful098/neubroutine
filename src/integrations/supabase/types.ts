@@ -212,6 +212,117 @@ export type Database = {
           },
         ]
       }
+      class_updates: {
+        Row: {
+          class_date: string
+          course_id: string
+          created_at: string
+          created_by: string | null
+          department_id: string
+          description: string | null
+          expires_at: string | null
+          id: string
+          new_end_time: string | null
+          new_room: string | null
+          new_start_time: string | null
+          original_end_time: string | null
+          original_room: string | null
+          original_start_time: string | null
+          program_id: string | null
+          publish_at: string
+          section_id: string | null
+          semester_id: string | null
+          status: string
+          title: string
+          update_type: string
+          updated_at: string
+        }
+        Insert: {
+          class_date: string
+          course_id: string
+          created_at?: string
+          created_by?: string | null
+          department_id: string
+          description?: string | null
+          expires_at?: string | null
+          id?: string
+          new_end_time?: string | null
+          new_room?: string | null
+          new_start_time?: string | null
+          original_end_time?: string | null
+          original_room?: string | null
+          original_start_time?: string | null
+          program_id?: string | null
+          publish_at?: string
+          section_id?: string | null
+          semester_id?: string | null
+          status?: string
+          title: string
+          update_type: string
+          updated_at?: string
+        }
+        Update: {
+          class_date?: string
+          course_id?: string
+          created_at?: string
+          created_by?: string | null
+          department_id?: string
+          description?: string | null
+          expires_at?: string | null
+          id?: string
+          new_end_time?: string | null
+          new_room?: string | null
+          new_start_time?: string | null
+          original_end_time?: string | null
+          original_room?: string | null
+          original_start_time?: string | null
+          program_id?: string | null
+          publish_at?: string
+          section_id?: string | null
+          semester_id?: string | null
+          status?: string
+          title?: string
+          update_type?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "class_updates_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "class_updates_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "class_updates_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "programs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "class_updates_section_id_fkey"
+            columns: ["section_id"]
+            isOneToOne: false
+            referencedRelation: "sections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "class_updates_semester_id_fkey"
+            columns: ["semester_id"]
+            isOneToOne: false
+            referencedRelation: "semesters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       courses: {
         Row: {
           code: string

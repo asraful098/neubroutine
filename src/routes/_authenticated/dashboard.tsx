@@ -1,9 +1,10 @@
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
 import { CalendarOff, Megaphone, Sparkles } from "lucide-react";
-import { useMe, useStructure, usePublishedRoutine, useSettings, useMyAnnouncements, groupLabel } from "@/lib/data";
+import { useMe, useStructure, usePublishedRoutine, useSettings, useMyAnnouncements, useCatalog, groupLabel } from "@/lib/data";
 import { DAY_NAMES, classStatus, formatDuration, nowInZone, toMinutes } from "@/lib/time";
 import { useNow } from "@/hooks/use-online";
 import { ClassCard } from "@/components/ClassCard";
+import { ClassUpdatesSection } from "@/components/ClassUpdatesSection";
 import { ExtraSemesters } from "@/components/ExtraSemesters";
 import { EmptyState } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -24,6 +25,7 @@ function Dashboard() {
   const { data: me, isLoading } = useMe();
   const { data: s } = useStructure();
   const { data: settings } = useSettings();
+  const catalog = useCatalog(me?.profile?.department_id);
   const sectionId = me?.profile?.section_id;
   const routine = usePublishedRoutine(sectionId);
   const ann = useMyAnnouncements(!!sectionId);
@@ -84,6 +86,14 @@ function Dashboard() {
           </div>
         )}
       </section>
+
+      <ClassUpdatesSection
+        courses={catalog.data?.courses}
+        sections={s?.sections}
+        semesters={s?.semesters}
+        timezone={tz}
+        timeFormat={fmt}
+      />
 
       <ExtraSemesters
         structure={s}

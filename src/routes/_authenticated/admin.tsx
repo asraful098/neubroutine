@@ -18,6 +18,7 @@ const tabs = [
   { to: "/admin/catalog", label: "Courses & Teachers" },
   { to: "/admin/routine", label: "Routine Editor" },
   { to: "/admin/announcements", label: "Announcements" },
+  { to: "/admin/updates", label: "Class Updates" },
   { to: "/admin/logs", label: "Activity" },
 ] as const;
 
