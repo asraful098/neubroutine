@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useMe } from "@/lib/data";
+import { unreadUpdateCount, useClassUpdates } from "@/lib/class-updates";
 import { Brand } from "./Logo";
 import { Button } from "@/components/ui/button";
 import { useOnline } from "@/hooks/use-online";
@@ -25,6 +26,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const [open, setOpen] = useState(false);
   const online = useOnline();
+  const updates = useClassUpdates(!!me?.profile?.section_id);
+  const unread = path === "/dashboard" ? 0 : unreadUpdateCount(updates.data);
 
   async function signOut() {
     await qc.cancelQueries();
@@ -43,6 +46,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       {studentNav.map((n) => (
         <Link key={n.to} to={n.to} className={linkCls(path === n.to)} onClick={() => setOpen(false)}>
           <n.icon className="h-4 w-4" /> {n.label}
+          {n.to === "/dashboard" && unread > 0 && (
+            <span className="ml-auto rounded-full bg-sidebar-primary px-1.5 py-0.5 text-[10px] font-bold text-sidebar">{unread}</span>
+          )}
         </Link>
       ))}
       <div className="my-3 h-px bg-sidebar-border" />

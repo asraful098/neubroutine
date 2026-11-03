@@ -27,6 +27,7 @@ import { Route as AuthenticatedAdminCatalogRouteImport } from './routes/_authent
 import { Route as AuthenticatedAdminLogsRouteImport } from './routes/_authenticated/admin.logs'
 import { Route as AuthenticatedAdminRoutineRouteImport } from './routes/_authenticated/admin.routine'
 import { Route as AuthenticatedAdminStructureRouteImport } from './routes/_authenticated/admin.structure'
+import { Route as AuthenticatedAdminUpdatesRouteImport } from './routes/_authenticated/admin.updates'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -122,6 +123,12 @@ const AuthenticatedAdminStructureRoute =
     path: '/structure',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminUpdatesRoute =
+  AuthenticatedAdminUpdatesRouteImport.update({
+    id: '/updates',
+    path: '/updates',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -140,6 +147,7 @@ export interface FileRoutesByFullPath {
   '/admin/logs': typeof AuthenticatedAdminLogsRoute
   '/admin/routine': typeof AuthenticatedAdminRoutineRoute
   '/admin/structure': typeof AuthenticatedAdminStructureRoute
+  '/admin/updates': typeof AuthenticatedAdminUpdatesRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesByTo {
@@ -158,6 +166,7 @@ export interface FileRoutesByTo {
   '/admin/logs': typeof AuthenticatedAdminLogsRoute
   '/admin/routine': typeof AuthenticatedAdminRoutineRoute
   '/admin/structure': typeof AuthenticatedAdminStructureRoute
+  '/admin/updates': typeof AuthenticatedAdminUpdatesRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesById {
@@ -179,6 +188,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/logs': typeof AuthenticatedAdminLogsRoute
   '/_authenticated/admin/routine': typeof AuthenticatedAdminRoutineRoute
   '/_authenticated/admin/structure': typeof AuthenticatedAdminStructureRoute
+  '/_authenticated/admin/updates': typeof AuthenticatedAdminUpdatesRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRouteTypes {
@@ -200,6 +210,7 @@ export interface FileRouteTypes {
     | '/admin/logs'
     | '/admin/routine'
     | '/admin/structure'
+    | '/admin/updates'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -218,6 +229,7 @@ export interface FileRouteTypes {
     | '/admin/logs'
     | '/admin/routine'
     | '/admin/structure'
+    | '/admin/updates'
     | '/admin'
   id:
     | '__root__'
@@ -238,6 +250,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/logs'
     | '/_authenticated/admin/routine'
     | '/_authenticated/admin/structure'
+    | '/_authenticated/admin/updates'
     | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
 }
@@ -377,6 +390,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminStructureRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/updates': {
+      id: '/_authenticated/admin/updates'
+      path: '/updates'
+      fullPath: '/admin/updates'
+      preLoaderRoute: typeof AuthenticatedAdminUpdatesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
   }
 }
 
@@ -386,6 +406,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminLogsRoute: typeof AuthenticatedAdminLogsRoute
   AuthenticatedAdminRoutineRoute: typeof AuthenticatedAdminRoutineRoute
   AuthenticatedAdminStructureRoute: typeof AuthenticatedAdminStructureRoute
+  AuthenticatedAdminUpdatesRoute: typeof AuthenticatedAdminUpdatesRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
@@ -395,6 +416,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminLogsRoute: AuthenticatedAdminLogsRoute,
   AuthenticatedAdminRoutineRoute: AuthenticatedAdminRoutineRoute,
   AuthenticatedAdminStructureRoute: AuthenticatedAdminStructureRoute,
+  AuthenticatedAdminUpdatesRoute: AuthenticatedAdminUpdatesRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }
 
