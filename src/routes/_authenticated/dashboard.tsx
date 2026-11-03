@@ -25,6 +25,7 @@ function Dashboard() {
   const { data: me, isLoading } = useMe();
   const { data: s } = useStructure();
   const { data: settings } = useSettings();
+  const catalog = useCatalog(me?.profile?.department_id);
   const sectionId = me?.profile?.section_id;
   const routine = usePublishedRoutine(sectionId);
   const ann = useMyAnnouncements(!!sectionId);
@@ -85,6 +86,14 @@ function Dashboard() {
           </div>
         )}
       </section>
+
+      <ClassUpdatesSection
+        courses={catalog.data?.courses}
+        sections={s?.sections}
+        semesters={s?.semesters}
+        timezone={tz}
+        timeFormat={fmt}
+      />
 
       <ExtraSemesters
         structure={s}
