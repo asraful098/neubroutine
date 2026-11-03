@@ -43,6 +43,13 @@
       "when": 1793603517457,
       "tag": "0005_student_extra_semesters",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793710154024,
+      "tag": "0006_class_updates",
+      "breakpoints": true
     }
   ]
 }
