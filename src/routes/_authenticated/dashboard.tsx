@@ -9,9 +9,10 @@ import { ExtraSemesters } from "@/components/ExtraSemesters";
 import { EmptyState } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
+import { AnnouncementGallery } from "@/components/AnnouncementGallery";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{ title: "Today — NEUB Smart Routine" }, { name: "description", content: "Your classes for today." }] }),
+  head: () => ({ meta: [{ title: "Today — NEUB Smart Routine" }, { name: "description", content: "Your daily classes, class updates and university announcements." }, { property: "og:title", content: "Today — NEUB Smart Routine" }, { property: "og:description", content: "Your daily classes, class updates and university announcements." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Dashboard,
 });
 
@@ -111,11 +112,12 @@ function Dashboard() {
           <EmptyState icon={<Megaphone />} title="No current announcements" />
         ) : (
           <div className="space-y-3">
-            {ann.data!.slice(0, 3).map((a) => (
+            {(ann.data ?? []).slice(0, 3).map((a) => (
               <div key={a.id} className="rounded-xl border bg-card p-4 shadow-card">
                 <p className="text-xs font-semibold uppercase tracking-wide text-primary">{a.kind.replace("_", " ")}</p>
                 <p className="font-semibold">{a.title}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{a.message}</p>
+                <AnnouncementGallery announcementId={a.id} />
               </div>
             ))}
           </div>

@@ -4,9 +4,10 @@ import { useMyAnnouncements } from "@/lib/data";
 import { PageHeader, EmptyState } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
+import { AnnouncementGallery } from "@/components/AnnouncementGallery";
 
 export const Route = createFileRoute("/_authenticated/announcements")({
-  head: () => ({ meta: [{ title: "Announcements — NEUB Smart Routine" }, { name: "description", content: "Notices, cancellations and room changes." }] }),
+  head: () => ({ meta: [{ title: "Announcements — NEUB Smart Routine" }, { name: "description", content: "University notices, cancellations and room changes with image attachments." }, { property: "og:title", content: "Announcements — NEUB Smart Routine" }, { property: "og:description", content: "University notices, cancellations and room changes with image attachments." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Announcements,
 });
 
@@ -28,6 +29,7 @@ function Announcements() {
               </div>
               <h2 className="mt-2 text-lg font-semibold">{a.title}</h2>
               <p className="mt-1 whitespace-pre-line text-sm text-muted-foreground">{a.message}</p>
+              <AnnouncementGallery announcementId={a.id} />
             </article>
           ))}
         </div>

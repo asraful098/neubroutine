@@ -50,6 +50,13 @@
       "when": 1793710154024,
       "tag": "0006_class_updates",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1793831493574,
+      "tag": "0007_announcement_image_attachments",
+      "breakpoints": true
     }
   ]
 }

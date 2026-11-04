@@ -6,3 +6,5 @@
 - [x] Class Updates system: admin create/edit/schedule updates (test, cancel, time/room change, extra class, assignment, exam, notice), student dashboard integration, unread badge, upcoming-7-days strip, in-app notifications
 - [ ] Email notifications on publish — blocked: needs a verified sender email domain
 - [ ] Offline service worker — deferred (breaks editor preview); online/offline banner in place
+
+- [ ] Announcement image attachments: protected uploads, previews, edit/remove, student gallery and cleanup

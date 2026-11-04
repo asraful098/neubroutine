@@ -44,6 +44,53 @@ export type Database = {
         }
         Relationships: []
       }
+      announcement_images: {
+        Row: {
+          announcement_id: string
+          created_at: string
+          filename: string
+          height: number
+          id: string
+          mime_type: string
+          size_bytes: number
+          storage_path: string
+          url: string
+          width: number
+        }
+        Insert: {
+          announcement_id: string
+          created_at?: string
+          filename: string
+          height: number
+          id?: string
+          mime_type: string
+          size_bytes: number
+          storage_path: string
+          url: string
+          width: number
+        }
+        Update: {
+          announcement_id?: string
+          created_at?: string
+          filename?: string
+          height?: number
+          id?: string
+          mime_type?: string
+          size_bytes?: number
+          storage_path?: string
+          url?: string
+          width?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "announcement_images_announcement_id_fkey"
+            columns: ["announcement_id"]
+            isOneToOne: false
+            referencedRelation: "announcements"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       announcements: {
         Row: {
           created_at: string
