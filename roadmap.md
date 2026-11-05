@@ -7,4 +7,4 @@
 - [ ] Email notifications on publish — blocked: needs a verified sender email domain
 - [ ] Offline service worker — deferred (breaks editor preview); online/offline banner in place
 
-- [ ] Announcement image attachments: protected uploads, previews, edit/remove, student gallery and cleanup
+- [x] Announcement image attachments: protected uploads, previews, edit/remove, student gallery and cleanup
