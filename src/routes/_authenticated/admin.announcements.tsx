@@ -21,6 +21,7 @@ import { uploadAnnouncementImage, removeAnnouncementImages } from "@/lib/announc
 import type { Announcement } from "@/lib/data";
 
 export const Route = createFileRoute("/_authenticated/admin/announcements")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Manage announcements — NEUB Smart Routine" }, { name: "description", content: "Publish and edit university announcements with protected image attachments." }, { property: "og:title", content: "Manage announcements — NEUB Smart Routine" }, { property: "og:description", content: "Publish and edit university announcements with protected image attachments." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: AdminAnnouncements,
 });

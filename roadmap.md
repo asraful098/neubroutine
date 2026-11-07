@@ -8,3 +8,5 @@
 - [ ] Offline service worker — deferred (breaks editor preview); online/offline banner in place
 
 - [x] Announcement image attachments: protected uploads, previews, edit/remove, student gallery and cleanup
+
+- [ ] Google Search Console: verify published site and submit public-page sitemap

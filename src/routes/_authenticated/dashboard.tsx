@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { AnnouncementGallery } from "@/components/AnnouncementGallery";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Today — NEUB Smart Routine" }, { name: "description", content: "Your daily classes, class updates and university announcements." }, { property: "og:title", content: "Today — NEUB Smart Routine" }, { property: "og:description", content: "Your daily classes, class updates and university announcements." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Dashboard,
 });

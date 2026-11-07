@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { AnnouncementGallery } from "@/components/AnnouncementGallery";
 
 export const Route = createFileRoute("/_authenticated/announcements")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Announcements — NEUB Smart Routine" }, { name: "description", content: "University notices, cancellations and room changes with image attachments." }, { property: "og:title", content: "Announcements — NEUB Smart Routine" }, { property: "og:description", content: "University notices, cancellations and room changes with image attachments." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Announcements,
 });

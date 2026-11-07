@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export const Route = createFileRoute("/_authenticated/onboarding")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Set up your routine — NEUB Smart Routine" }, { name: "description", content: "Choose your department, semester and section." }] }),
   component: Onboarding,
 });

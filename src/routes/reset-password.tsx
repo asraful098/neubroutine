@@ -8,8 +8,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 export const Route = createFileRoute("/reset-password")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
+      { name: "robots", content: "noindex" },
       { title: "Set a new password — NEUB Smart Routine" },
       { name: "description", content: "Choose a new password for your NEUB Smart Routine account." },
       { property: "og:title", content: "Reset password — NEUB Smart Routine" },

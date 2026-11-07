@@ -4,6 +4,7 @@ import { Brand } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "NEUB Smart Routine — Your Classes. Your Time. Your Campus." },

@@ -12,6 +12,7 @@ import { CourseManager } from "@/components/CourseManager";
 import { EmptyState } from "@/components/PageHeader";
 
 export const Route = createFileRoute("/_authenticated/admin/catalog")({
+  staticData: { sitemap: false },
   component: Catalog,
 });
 

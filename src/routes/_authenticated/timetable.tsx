@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export const Route = createFileRoute("/_authenticated/timetable")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Weekly timetable — NEUB Smart Routine" }, { name: "description", content: "Your full weekly class routine." }] }),
   component: Timetable,
 });

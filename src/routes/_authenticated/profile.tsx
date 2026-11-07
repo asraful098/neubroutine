@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 
 export const Route = createFileRoute("/_authenticated/profile")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Profile — NEUB Smart Routine" }, { name: "description", content: "Your profile and settings." }] }),
   component: Profile,
 });

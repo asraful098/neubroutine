@@ -13,6 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { EmptyState } from "@/components/PageHeader";
 
 export const Route = createFileRoute("/_authenticated/admin/structure")({
+  staticData: { sitemap: false },
   component: Structure,
 });
 

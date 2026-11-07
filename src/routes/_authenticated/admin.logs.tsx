@@ -5,6 +5,7 @@ import { EmptyState } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/_authenticated/admin/logs")({
+  staticData: { sitemap: false },
   component: Logs,
 });
 

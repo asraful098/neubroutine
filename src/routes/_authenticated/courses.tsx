@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export const Route = createFileRoute("/_authenticated/courses")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Course directory — NEUB Smart Routine" }, { name: "description", content: "Search courses, teachers and rooms." }] }),
   component: Courses,
 });

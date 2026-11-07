@@ -19,6 +19,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { logAction } from "@/lib/data";
 
 export const Route = createFileRoute("/_authenticated/admin/updates")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Class Updates — NEUB Smart Routine" }, { name: "description", content: "Create and manage class updates." }] }),
   component: AdminUpdates,
 });

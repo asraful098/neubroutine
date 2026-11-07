@@ -5,6 +5,7 @@ import { Brand } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/install")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Install the app — NEUB Smart Routine" },
