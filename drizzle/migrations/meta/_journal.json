@@ -64,6 +64,13 @@
       "when": 1794598544743,
       "tag": "0008_auto_delete_expired_class_updates",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794599770409,
+      "tag": "0009_harden_role_helper_functions",
+      "breakpoints": true
     }
   ]
 }
