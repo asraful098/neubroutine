@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "NEUB Smart Routine — Your Classes. Your Time. Your Campus." },
       { name: "description", content: "Personalized daily and weekly class routines for every NEUB department, updated live by your department." },
-      { property: "og:title", content: "NEUB Smart Routine" },
+      { property: "og:title", content: "NEUB Smart Routine — Personalized live class routines" },
       { property: "og:description", content: "Your Classes. Your Time. Your Campus. Live class routines for every NEUB department." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

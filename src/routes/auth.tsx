@@ -126,7 +126,7 @@ function AuthPage() {
           ) : (
             <>
               <h1 className="text-2xl font-semibold">
-                {mode === "signup" ? "Create your account" : mode === "forgot" ? "Reset your password" : "Welcome back"}
+                {mode === "signup" ? "Create your NEUB account" : mode === "forgot" ? "Reset your NEUB password" : "Sign in to NEUB Smart Routine"}
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">
                 {mode === "signup" ? "It takes less than a minute." : mode === "forgot" ? "We'll email you a reset link." : "Sign in to see today's classes."}

@@ -10,3 +10,4 @@
 - [x] Announcement image attachments: protected uploads, previews, edit/remove, student gallery and cleanup
 
 - [ ] Google Search Console: verification tag and public-page sitemap prepared and tested; verification and submission blocked because publishing approval was declined
+- [x] SEO findings: clarified account headings and homepage share title, referenced the sitemap, and verified corrections in preview; live changes require publishing
