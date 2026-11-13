@@ -9,5 +9,5 @@
 
 - [x] Announcement image attachments: protected uploads, previews, edit/remove, student gallery and cleanup
 
-- [ ] Google Search Console: verification tag and public-page sitemap prepared and tested; verification and submission blocked because publishing approval was declined
+- [x] Google Search Console: published homepage verified, site-owner property confirmed, and sitemap submitted; Google processing pending
 - [x] SEO findings: clarified account headings and homepage share title, referenced the sitemap, and verified corrections in preview; live changes require publishing
