@@ -879,6 +879,7 @@ export type Database = {
         Args: { _section: string; _summary: string }
         Returns: string
       }
+      purge_expired_class_updates: { Args: never; Returns: undefined }
       restore_routine_version: { Args: { _version: string }; Returns: string }
       revoke_admin_role: { Args: { _role_id: string }; Returns: undefined }
       semester_of_section: { Args: { _id: string }; Returns: string }

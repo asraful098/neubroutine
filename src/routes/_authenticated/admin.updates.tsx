@@ -80,6 +80,11 @@ function toPayload(f: FormState) {
   };
 }
 
+function toLocalInput(iso: string) {
+  const d = new Date(iso);
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+}
+
 function AdminUpdates() {
   const { data: me } = useMe();
   const { data: s } = useStructure();
@@ -124,7 +129,7 @@ function AdminUpdates() {
       newEnd: u.new_end_time?.slice(0, 5) ?? "",
       newRoom: u.new_room ?? "",
       publishAt: "",
-      expiresAt: u.expires_at ? u.expires_at.slice(0, 16) : "",
+      expiresAt: u.expires_at ? toLocalInput(u.expires_at) : "",
     });
     setOpen(true);
   }

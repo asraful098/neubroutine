@@ -57,6 +57,13 @@
       "when": 1793831493574,
       "tag": "0007_announcement_image_attachments",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1794598544743,
+      "tag": "0008_auto_delete_expired_class_updates",
+      "breakpoints": true
     }
   ]
 }

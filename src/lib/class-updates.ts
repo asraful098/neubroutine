@@ -63,7 +63,7 @@ export function useClassUpdates(enabled = true) {
         .order("class_date", { ascending: true })
         .limit(100);
       if (error) throw error;
-      return data;
+      return data.filter(notExpired);
     },
   });
 }
@@ -80,10 +80,13 @@ export function useAdminClassUpdates(enabled = true) {
         .order("class_date", { ascending: false })
         .limit(200);
       if (error) throw error;
-      return data;
+      return data.filter(notExpired);
     },
   });
 }
+
+/** Expired updates disappear immediately; the database removes them hourly. */
+export const notExpired = (u: { expires_at: string | null }) => !u.expires_at || new Date(u.expires_at).getTime() > Date.now();
 
 const SEEN_KEY = "class-updates-seen";
 
