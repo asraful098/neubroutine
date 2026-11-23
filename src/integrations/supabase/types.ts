@@ -727,28 +727,34 @@ export type Database = {
         Row: {
           created_at: string
           department_id: string | null
+          designation: string | null
           email: string | null
           id: string
           initials: string | null
           name: string
+          phone: string | null
           updated_at: string
         }
         Insert: {
           created_at?: string
           department_id?: string | null
+          designation?: string | null
           email?: string | null
           id?: string
           initials?: string | null
           name: string
+          phone?: string | null
           updated_at?: string
         }
         Update: {
           created_at?: string
           department_id?: string | null
+          designation?: string | null
           email?: string | null
           id?: string
           initials?: string | null
           name?: string
+          phone?: string | null
           updated_at?: string
         }
         Relationships: [

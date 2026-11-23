@@ -1,0 +1,2 @@
+ALTER TABLE public.teachers ADD COLUMN IF NOT EXISTS designation text, ADD COLUMN IF NOT EXISTS phone text;
+CREATE UNIQUE INDEX IF NOT EXISTS teachers_email_unique ON public.teachers (lower(email)) WHERE email IS NOT NULL;
