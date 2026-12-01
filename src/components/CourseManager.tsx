@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { COURSE_TYPES, validateCourseForm, type CourseForm } from "@/lib/course-form";
+import { CatalogCsvImport } from "./CatalogCsvImport";
 
 type Program = { id: string; department_id: string; name: string; code: string | null };
 type Semester = { id: string; program_id: string; label: string };
@@ -52,6 +53,7 @@ export function CourseManager({ deptId, programs, semesters, courses }: {
   return (
     <section className="rounded-xl border bg-card p-6 shadow-card">
       <h2 className="font-semibold">{editId ? "Edit course" : "Add course"}</h2>
+      <div className="mt-3"><CatalogCsvImport kind="courses" /></div>
       {deptPrograms.length === 0 ? (
         <p className="mt-3 text-sm text-muted-foreground">Add a program and semester to this department first.</p>
       ) : (

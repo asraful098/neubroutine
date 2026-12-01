@@ -1,4 +1,5 @@
-import { parseCsv, toCsv } from "./csv";
+import Papa from "papaparse";
+import { toCsv } from "./csv";
 
 export const DESIGNATIONS = ["Professor", "Associate Professor", "Assistant Professor", "Senior Lecturer", "Lecturer", "Assistant Lecturer", "Other"] as const;
 
@@ -26,9 +27,14 @@ export type Status = "valid" | "duplicate" | "error";
 
 /** Splits CSV text into header-keyed records; throws a friendly error for bad files. */
 export function readCsv(text: string, required: readonly string[]) {
-  const grid = parseCsv(text.replace(/^\uFEFF/, ""));
+  const parsed = Papa.parse<string[]>(text.replace(/^\uFEFF/, ""), { skipEmptyLines: "greedy", delimiter: "," });
+  if (parsed.errors.length) throw new Error("The CSV has broken quotes or formatting. Please export it again as CSV.");
+  const grid = parsed.data;
   if (grid.length < 2) throw new Error("The file has no data rows.");
-  const header = grid[0]!.map((h) => norm(h).replace(/ /g, "_"));
+  const first = grid[0];
+  if (!first) throw new Error("The file has no header.");
+  const header = first.map((h) => norm(h).replace(/ /g, "_"));
+  if (new Set(header).size !== header.length) throw new Error("The CSV has duplicate column headings.");
   const missing = required.filter((c) => !header.includes(c));
   if (missing.length) throw new Error(`Missing column(s): ${missing.join(", ")}`);
   if (grid.length - 1 > MAX_IMPORT_ROWS) throw new Error(`Too many rows (max ${MAX_IMPORT_ROWS}).`);

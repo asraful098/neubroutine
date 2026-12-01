@@ -1,74 +1,46 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
-import { Plus, Trash2 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
-import { useCatalog, useMe, useStructure, canManageDept } from "@/lib/data";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { useCatalog, useMe, useStructure } from "@/lib/data";
+import { managesDepartment, managesSemester } from "@/lib/catalog-scope";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { CourseManager } from "@/components/CourseManager";
 import { EmptyState } from "@/components/PageHeader";
+import { TeacherManager } from "@/components/TeacherManager";
 
 export const Route = createFileRoute("/_authenticated/admin/catalog")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [
+    { title: "Courses & Teachers — NEUB Smart Routine" },
+    { name: "description", content: "Manage NEUB courses, teacher profiles and CSV imports." },
+    { property: "og:title", content: "Courses & Teachers — NEUB Smart Routine" },
+    { property: "og:description", content: "Manage NEUB courses, teacher profiles and CSV imports." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+  ] }),
   component: Catalog,
 });
 
 function Catalog() {
   const { data: me } = useMe();
   const { data: s } = useStructure();
-  const depts = (s?.departments ?? []).filter((d) => canManageDept(me, d.id));
+  const roles = me?.roles ?? [];
+  const depts = (s?.departments ?? []).filter((d) => managesDepartment(roles, d.id) || roles.some((r) => r.role === "dept_admin" && r.department_id === d.id));
   const [dept, setDept] = useState<string>("");
   const deptId = dept || depts[0]?.id;
   const { data } = useCatalog(deptId);
-  const qc = useQueryClient();
-  const refresh = () => qc.invalidateQueries({ queryKey: ["catalog"] });
-  const [t, setT] = useState({ name: "", initials: "", email: "" });
-
-  if (!deptId) return <EmptyState title="Create a department first" />;
-
-  const err = (e: { message: string } | null, ok: string) => {
-    if (e) toast.error(e.message.includes("duplicate") ? "That course code already exists" : e.message);
-    else { toast.success(ok); refresh(); }
-    return !e;
-  };
+  if (!deptId) return <EmptyState title="No department available to manage" />;
+  const semesters = (s?.semesters ?? []).filter((sem) => managesSemester(roles, sem, s?.programs ?? []));
+  const programs = (s?.programs ?? []).filter((p) => semesters.some((sem) => sem.program_id === p.id));
 
   return (
     <div className="space-y-6">
       <Select value={deptId} onValueChange={setDept}>
-        <SelectTrigger className="w-64" aria-label="Department"><SelectValue /></SelectTrigger>
+        <SelectTrigger className="w-full sm:w-64" aria-label="Department"><SelectValue /></SelectTrigger>
         <SelectContent>{depts.map((d) => <SelectItem key={d.id} value={d.id}>{d.code} — {d.name}</SelectItem>)}</SelectContent>
       </Select>
       <div className="grid gap-6 lg:grid-cols-2">
-        <CourseManager deptId={deptId} programs={s?.programs ?? []} semesters={s?.semesters ?? []} courses={data?.courses ?? []} />
-        <section className="rounded-xl border bg-card p-6 shadow-card">
-          <h2 className="font-semibold">Teachers</h2>
-          <form className="mt-3 grid grid-cols-[2fr_1fr_2fr_auto] gap-2" onSubmit={async (e) => {
-            e.preventDefault();
-            if (!t.name.trim()) return toast.error("Name is required");
-            const { error } = await supabase.from("teachers").insert({ department_id: deptId, name: t.name.trim(), initials: t.initials.trim() || null, email: t.email.trim() || null });
-            if (err(error, "Teacher added")) setT({ name: "", initials: "", email: "" });
-          }}>
-            <Input placeholder="Name" value={t.name} onChange={(e) => setT({ ...t, name: e.target.value })} />
-            <Input placeholder="Initials" value={t.initials} onChange={(e) => setT({ ...t, initials: e.target.value })} />
-            <Input placeholder="Email (optional)" value={t.email} onChange={(e) => setT({ ...t, email: e.target.value })} />
-            <Button size="icon" aria-label="Add teacher"><Plus className="h-4 w-4" /></Button>
-          </form>
-          <ul className="mt-4 divide-y">
-            {data?.teachers.map((x) => (
-              <li key={x.id} className="flex items-center justify-between py-2 text-sm">
-                <span><span className="font-semibold">{x.name}</span>{x.initials && <span className="text-muted-foreground"> · {x.initials}</span>}</span>
-                <Button variant="ghost" size="icon" aria-label="Delete teacher" onClick={async () => {
-                  if (!confirm(`Delete ${x.name}?`)) return;
-                  const { error } = await supabase.from("teachers").delete().eq("id", x.id);
-                  err(error, "Deleted");
-                }}><Trash2 className="h-4 w-4" /></Button>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <CourseManager key={`courses-${deptId}`} deptId={deptId} programs={programs} semesters={semesters} courses={(data?.courses ?? []).filter((c) => !c.semester_id ? managesDepartment(roles, deptId) : semesters.some((sem) => sem.id === c.semester_id))} />
+        <TeacherManager key={`teachers-${deptId}`} deptId={deptId} departments={s?.departments ?? []} manageableDepartments={(s?.departments ?? []).filter((d) => managesDepartment(roles, d.id))} teachers={data?.teachers ?? []} />
       </div>
     </div>
   );
