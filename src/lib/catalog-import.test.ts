@@ -26,6 +26,9 @@ describe("course csv import", () => {
   it("rejects files missing required columns", () => {
     expect(() => readCsv("course_code\nX", ["course_code", "credit"])).toThrow("Missing column(s): credit");
   });
+  it("rejects malformed CSV quotes", () => {
+    expect(() => readCsv('course_code,credit\n"unclosed,3', ["course_code", "credit"])).toThrow("broken quotes");
+  });
 });
 
 describe("teacher csv import", () => {

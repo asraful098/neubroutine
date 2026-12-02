@@ -34,7 +34,7 @@ export function CatalogCsvImport({ kind }: { kind: "courses" | "teachers" }) {
   return <>
     <Button type="button" variant="outline" onClick={() => { setOpen(true); setResult(null); setText(""); setName(""); setError(""); }}><Upload className="mr-2 h-4 w-4" />Import {label} from CSV</Button>
     <Dialog open={open} onOpenChange={(v) => { if (!busy) setOpen(v); }}>
-      <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-3xl">
+      <DialogContent className="block w-[calc(100%-2rem)] max-h-[85dvh] space-y-4 overflow-y-auto sm:max-w-3xl" aria-describedby={undefined}>
         <DialogHeader><DialogTitle>Import {label} from CSV</DialogTitle></DialogHeader>
         <Button type="button" variant="outline" className="w-fit" onClick={() => downloadText(`${kind}-template.csv`, kind === "courses" ? COURSE_TEMPLATE : TEACHER_TEMPLATE)}><Download className="mr-2 h-4 w-4" />Download sample template</Button>
         <div className="rounded-md border border-dashed p-5 text-center" onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); void load(e.dataTransfer.files[0]); }}>

@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Course and teacher CSV previews, templates, secure imports, teacher editing and filters, designation/department routine display, verification
+- [x] Course and teacher CSV previews, templates, secure imports, teacher editing and filters, designation/department routine display; 21 rule tests and signed-in import/edit/duplicate/cleanup checks passed (routine profile details appear on newly published versions)
 - [x] Auth, onboarding, student dashboard, weekly timetable, course directory, announcements, profile
 - [x] Admin: departments/programs/semesters/sections, courses/teachers, routine editor (draft/publish, conflicts, CSV, history/restore), announcements, roles, activity log
 - [x] Favicon, app icons, install manifest + guide

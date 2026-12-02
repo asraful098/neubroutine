@@ -10,6 +10,8 @@
 <!-- LOVABLE:END -->
 
 ## NEUB Smart Routine architecture
+- Catalog CSV imports revalidate server-side using the authenticated client and one transactional batch INSERT; existing RLS and unique indexes enforce scope and concurrent duplicate safety.
+- Teacher contact fields remain admin-only; routine snapshots include only name, initials, designation and department, preserving historical publications.
 - Announcement attachments use a private bucket and child metadata rows; signed URLs follow announcement RLS, authenticated server functions validate uploads and remove storage objects before deleting metadata/announcements to avoid leaked attachments.
 - Students read routines only from `routine_versions` snapshots; `class_sessions` is the admin-only draft. Publishing/restoring goes through the `publish_routine` / `restore_routine_version` database functions so drafts never leak and history is append-only.
 - Admin permissions live in `user_roles` (super_admin, dept_admin scoped by department) and are enforced by RLS via `can_manage_department`; UI gating is cosmetic only.

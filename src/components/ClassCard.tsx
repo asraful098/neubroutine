@@ -40,7 +40,7 @@ export function ClassCard({
         {formatTime(item.start_time, format)} <span className="text-muted-foreground">–</span> {formatTime(item.end_time, format)}
       </p>
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
-        <span className="flex items-center gap-1.5"><User2 className="h-4 w-4" />{item.teacher_name || "Teacher TBA"}</span>
+        <span className="flex items-start gap-1.5"><User2 className="h-4 w-4 shrink-0" /><span>{item.teacher_name || "Teacher TBA"}{(item.teacher_designation || item.teacher_department) && <span className="block text-xs">{[item.teacher_designation, item.teacher_department].filter(Boolean).join(" · ")}</span>}</span></span>
         <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4" />Room {item.room || "TBA"}</span>
       </div>
       {(note || item.notes) && <p className="mt-2 rounded-md bg-muted px-2.5 py-1.5 text-xs text-muted-foreground">{note || item.notes}</p>}

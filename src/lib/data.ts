@@ -29,6 +29,8 @@ export type SnapshotItem = {
   teacher_id: string | null;
   teacher_name: string | null;
   teacher_initials: string | null;
+  teacher_designation?: string | null;
+  teacher_department?: string | null;
 };
 
 export function useMe() {

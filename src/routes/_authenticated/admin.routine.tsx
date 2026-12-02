@@ -163,7 +163,7 @@ function RoutineEditor() {
               <Field label="Course"><Select value={form.course} onValueChange={(v) => setForm({ ...form, course: v })}><SelectTrigger><SelectValue placeholder="Choose course" /></SelectTrigger>
                 <SelectContent>{cat?.courses.map((c) => <SelectItem key={c.id} value={c.id}>{c.code} — {c.title}</SelectItem>)}</SelectContent></Select></Field>
               <Field label="Teacher"><Select value={form.teacher || "none"} onValueChange={(v) => setForm({ ...form, teacher: v === "none" ? "" : v })}><SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent><SelectItem value="none">TBA</SelectItem>{cat?.teachers.map((t) => <SelectItem key={t.id} value={t.id}>{t.name}{t.initials ? ` (${t.initials})` : ""}</SelectItem>)}</SelectContent></Select></Field>
+                <SelectContent><SelectItem value="none">TBA</SelectItem>{cat?.teachers.map((t) => <SelectItem key={t.id} value={t.id}>{[t.name + (t.initials ? ` (${t.initials})` : ""), t.designation, s?.departments.find((d) => d.id === t.department_id)?.name].filter(Boolean).join(" · ")}</SelectItem>)}</SelectContent></Select></Field>
               <div className="sm:col-span-2"><Field label="Notes (optional)"><Input value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></Field></div>
             </div>
             {warnings.length > 0 && (
@@ -189,7 +189,7 @@ function RoutineEditor() {
                         <td className="p-3">{DAY_NAMES[x.day_of_week].slice(0, 3)}</td>
                         <td className="whitespace-nowrap p-3 tabular-nums">{formatTime(x.start_time.slice(0, 5))}–{formatTime(x.end_time.slice(0, 5))}</td>
                         <td className="p-3 font-medium">{courseOf(x.course_id)?.code}</td>
-                        <td className="p-3">{teacherOf(x.teacher_id)?.name ?? "TBA"}</td>
+                        <td className="p-3">{teacherOf(x.teacher_id)?.name ?? "TBA"}<span className="block text-xs text-muted-foreground">{[teacherOf(x.teacher_id)?.designation, s?.departments.find((d) => d.id === teacherOf(x.teacher_id)?.department_id)?.name].filter(Boolean).join(" · ")}</span></td>
                         <td className="p-3">{x.room || <span className="text-destructive">missing</span>}</td>
                         <td className="whitespace-nowrap p-3 text-right">
                           <Button variant="ghost" size="icon" aria-label="Edit" onClick={() => setForm({ id: x.id, day: String(x.day_of_week), start: x.start_time.slice(0, 5), end: x.end_time.slice(0, 5), course: x.course_id, teacher: x.teacher_id ?? "", room: x.room, notes: x.notes ?? "" })}><Pencil className="h-4 w-4" /></Button>

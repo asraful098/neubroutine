@@ -43,7 +43,7 @@ function Courses() {
   const mine = new Map<string, { teachers: Set<string>; rooms: Set<string> }>();
   for (const i of routine.data?.items ?? []) {
     const m = mine.get(i.course_id) ?? { teachers: new Set(), rooms: new Set() };
-    if (i.teacher_name) m.teachers.add(i.teacher_name);
+    if (i.teacher_name) m.teachers.add([i.teacher_name, i.teacher_designation, i.teacher_department].filter(Boolean).join(" · "));
     if (i.room) m.rooms.add(i.room);
     mine.set(i.course_id, m);
   }

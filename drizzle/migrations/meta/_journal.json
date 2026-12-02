@@ -78,6 +78,13 @@
       "when": 1795449895736,
       "tag": "0010_teacher_designation_phone",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796169688404,
+      "tag": "0011_routine_teacher_profile_snapshots",
+      "breakpoints": true
     }
   ]
 }

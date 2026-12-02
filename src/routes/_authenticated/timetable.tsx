@@ -197,6 +197,7 @@ function Timetable() {
                             <div key={`${i.groupKey}-${i.id}`} className={`mb-1 rounded-lg border-l-4 p-2 ${i.status === "cancelled" ? "border-destructive bg-destructive/10 line-through" : i.groupKey === "main" ? "border-cyan bg-secondary" : "border-warning bg-warning/10"}`}>
                               <p className="font-semibold">{i.course_code}</p>
                               <p className="text-xs text-muted-foreground">{i.teacher_initials || i.teacher_name} · {i.room}</p>
+                              {(i.teacher_designation || i.teacher_department) && <p className="text-xs text-muted-foreground">{[i.teacher_designation, i.teacher_department].filter(Boolean).join(" · ")}</p>}
                               {i.groupKey !== "main" && <p className="mt-0.5 text-[10px] font-medium text-warning-foreground">{i.tag}{i.extraLabel ? ` · ${i.extraLabel}` : ""}</p>}
                             </div>
                           ))}
