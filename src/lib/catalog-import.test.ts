@@ -33,6 +33,12 @@ describe("course csv import", () => {
 
 describe("teacher csv import", () => {
   const head = "teacher_name,email,department,designation,phone\n";
+  it("accepts a blank email and stores it as null", () => {
+    const rows = validateTeacherImport(head + "Dr. John Doe,,CSE,Professor,01700000000\nDr. Jane Doe,,CSE,Lecturer,01700000001", depts, []);
+    expect(rows.map((row) => row.status)).toEqual(["valid", "valid"]);
+    expect(rows[0]?.insert).toMatchObject({ name: "Dr. John Doe", email: null, department_id: "d1", designation: "Professor", phone: "01700000000" });
+    expect(rows[1]?.insert?.email).toBeNull();
+  });
   it("validates email format and detects duplicate emails", () => {
     const rows = validateTeacherImport(head + "A,bad-email,CSE,Lecturer,\nB,b@neub.edu.bd,CSE,lecturer,\nC,B@neub.edu.bd,CSE,Lecturer,\nD,d@neub.edu.bd,CSE,Professor,", depts, ["d@neub.edu.bd"]);
     expect(rows[0]?.errors).toContain('Invalid email "bad-email"');

@@ -96,7 +96,7 @@ export function validateCourseImport(
 export type TeacherRow = {
   line: number; name: string; email: string; department: string; designation: string; phone: string;
   status: Status; errors: string[];
-  insert?: { name: string; email: string; department_id: string; designation: string; phone: string | null };
+  insert?: { name: string; email: string | null; department_id: string; designation: string; phone: string | null };
 };
 
 export function normalizeDesignation(v: string) {
@@ -113,8 +113,7 @@ export function validateTeacherImport(text: string, depts: Dept[], existingEmail
     const out = { line: r.line, name: r.get("teacher_name"), email: r.get("email").toLowerCase(), department: r.get("department"), designation: normalizeDesignation(r.get("designation")), phone: r.get("phone") };
     if (!out.name) errors.push("Teacher name is required");
     else if (out.name.length > 120) errors.push("Teacher name is too long");
-    if (!out.email) errors.push("Email is required");
-    else if (!EMAIL.test(out.email)) errors.push(`Invalid email "${out.email}"`);
+    if (out.email && !EMAIL.test(out.email)) errors.push(`Invalid email "${out.email}"`);
     const d = out.department ? findDept(depts, out.department) : undefined;
     if (!out.department) errors.push("Department is required");
     else if (!d) errors.push(`Unknown or not permitted department "${out.department}"`);
@@ -122,10 +121,10 @@ export function validateTeacherImport(text: string, depts: Dept[], existingEmail
     else if (out.designation.length > 60) errors.push("Designation is too long");
     if (out.phone && !/^\+?[0-9 ()-]{6,20}$/.test(out.phone)) errors.push(`Invalid phone "${out.phone}"`);
     if (errors.length || !d) return { ...out, status: "error" as const, errors };
-    if (seen.has(out.email)) return { ...out, status: "error" as const, errors: ["Duplicate email in this file"] };
-    seen.add(out.email);
-    if (taken.has(out.email)) return { ...out, status: "duplicate" as const, errors: ["A teacher with this email already exists — will be skipped"] };
-    return { ...out, status: "valid" as const, errors: [], insert: { name: out.name, email: out.email, department_id: d.id, designation: out.designation, phone: out.phone || null } };
+    if (out.email && seen.has(out.email)) return { ...out, status: "error" as const, errors: ["Duplicate email in this file"] };
+    if (out.email) seen.add(out.email);
+    if (out.email && taken.has(out.email)) return { ...out, status: "duplicate" as const, errors: ["A teacher with this email already exists — will be skipped"] };
+    return { ...out, status: "valid" as const, errors: [], insert: { name: out.name, email: out.email || null, department_id: d.id, designation: out.designation, phone: out.phone || null } };
   });
 }
 
