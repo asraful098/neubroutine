@@ -1,13 +1,20 @@
-# Existing catalog CSV downloads
+# NEUB Smart Routine information and support pages
 
-## Scope
-Add a download action for existing course records and another for existing teacher records in the admin catalog. The current import flow already provides sample templates; these actions will export actual records.
+## What will change
+- Add public About Us, Privacy Policy, and Buy Me a Coffee pages with shared navigation and route-specific metadata.
+- Build the About page from the supplied copy: developer profile and uploaded portrait, portfolio link, dedication, appreciation, acknowledgements, and explicitly separated available/planned features.
+- Add the three requested Profile links in the specified order.
+- Add selectable BDT amounts, positive whole-number custom amount validation, and manual bKash/Nagad Send Money instructions with a copy-number action. No payment gateway, credential collection, or simulated payment state.
+- Write a transparent Privacy Policy grounded in the app’s actual profile, academic, admin, attachment, local-storage, authentication, and retention behavior, plus the published site’s current visitor-analytics settings and hosting cookie.
 
-## Implementation
-- Export the course rows currently shown, respecting the chosen program and semester filters.
-- Export the teacher rows currently shown, respecting the designation filter and current department scope.
-- Use CSV column names compatible with the existing import templates, derive readable department/program/semester labels, and use the shared CSV quoting/download helpers.
-- Add focused tests for exported headers, row values, and correct CSV escaping. Do not change database records, permissions, or import behavior.
+## Technical approach
+- Use TanStack Start public route files and the existing design tokens/components; keep changes in presentation and client-side UI.
+- Store the supplied portrait through the existing Lovable asset flow and reference its pointer.
+- Add focused tests for the donation amount validation rule. Do not change database schema, security policies, or dependencies.
 
-## Technical details
-Keep the export in the browser using a CSV Blob; the existing RLS-filtered catalog data remains the only source of exported records.
+## Verification
+- Run focused tests and check the new pages, Profile links, payment amount selection/validation/copy behavior, and mobile layout in the preview.
+- Confirm the policy avoids unsupported encryption, deletion, or compliance claims and the feature statuses match the supplied requirements.
+
+## Pending input
+- The developer portrait was supplied and will be included.
