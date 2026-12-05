@@ -20,3 +20,4 @@
 - Admin roles may be scoped to program+semester (user_roles.program_id/semester_id); semester-scoped admins pass can_manage_semester but not can_manage_department, and a trigger caps 2 scoped admins per combination. Grant via grant_admin_scoped RPC.
 
 - Sitemap URLs derive from explicit route staticData decisions; the authenticated subtree is excluded so private pages cannot enter the public sitemap.
+- Public informational pages use separate TanStack routes and a shared presentation shell; support interactions stay client-side so they do not alter authenticated data or collect payment credentials.

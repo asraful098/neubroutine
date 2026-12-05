@@ -12,4 +12,4 @@
 
 - [x] Google Search Console: published homepage verified, site-owner property confirmed, and sitemap submitted; Google processing pending
 - [x] SEO findings: clarified account headings and homepage share title, referenced the sitemap, and verified corrections in preview; live changes require publishing
-- [ ] Public About Us, Privacy Policy, and Buy Me a Coffee pages; add ordered Profile links, use the supplied developer portrait, and verify donation selection/copy flow
+- [x] Public About Us, Privacy Policy, and Buy Me a Coffee pages; ordered Profile links, supplied developer portrait, manual contribution selection/copy flow, and focused validation tests

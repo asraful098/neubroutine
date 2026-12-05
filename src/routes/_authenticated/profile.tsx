@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { Coffee, Info, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useMe, useStructure, groupLabel } from "@/lib/data";
@@ -68,6 +69,19 @@ function Profile() {
         <div className="space-y-1.5"><Label htmlFor="np">New password</Label><Input id="np" type="password" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" /></div>
         <Button type="submit">Update password</Button>
       </form>
+      <nav aria-label="About and support" className="overflow-hidden rounded-xl border bg-card shadow-card">
+        <Link to="/about" className="flex min-h-12 items-center gap-3 px-4 py-3 text-sm font-medium transition-colors hover:bg-muted/70">
+          <Info className="h-4 w-4 text-primary" aria-hidden="true" /> About Us
+        </Link>
+        <div className="h-px bg-border" />
+        <Link to="/privacy" className="flex min-h-12 items-center gap-3 px-4 py-3 text-sm font-medium transition-colors hover:bg-muted/70">
+          <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" /> Privacy Policy
+        </Link>
+        <div className="h-px bg-border" />
+        <Link to="/buy-me-a-coffee" className="flex min-h-12 items-center gap-3 px-4 py-3 text-sm font-medium transition-colors hover:bg-muted/70">
+          <Coffee className="h-4 w-4 text-primary" aria-hidden="true" /> Buy Me a Coffee
+        </Link>
+      </nav>
     </div>
   );
 }
